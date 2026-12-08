@@ -8,7 +8,7 @@ Impostare sul server, senza aggiungere credenziali al repository:
 
 - `FEEDBACK_COURSE_CODE`: codice comunicato dal trainer ai discenti. Usare un valore non banale, modificarlo a fine raccolta.
 - `FEEDBACK_SESSION_DATE`: data della giornata a cui associare i feedback, in formato `AAAA-MM-GG`. Per il recupero del primo giorno rimane la data del primo giorno.
-- `REACT_APP_RESEND_API_KEY` e `REACT_APP_RESEND_MAIL_FROM`: configurazione server dell'invio Resend, eventualmente già utilizzata dalla form contatti. Ruotare le credenziali esposte prima del collaudo con dati reali.
+- `FEEDBACK_RESEND_API_KEY` e `FEEDBACK_RESEND_MAIL_FROM`: configurazione server dell'invio Resend. Usare una nuova chiave, distinta da quelle esposte nei file tracciati. Non usare le vecchie chiavi per il questionario.
 
 Non usare `NEXT_PUBLIC_` per chiavi o password. Non salvare i valori veri in file tracciati. Non esporre o stampare i segreti.
 
