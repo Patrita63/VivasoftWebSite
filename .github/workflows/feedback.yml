@@ -1,0 +1,26 @@
+name: Verifica questionario
+on:
+  pull_request:
+  push:
+    branches:
+      - sviluppo/**
+permissions:
+  contents: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Rimuovi configurazioni dalla copia di test
+        run: rm -f .env .env.development .env.production .env.local
+      - name: Test questionario con invio simulato
+        run: node --test tests/feedback-*.test.cjs
+      - name: Installa dipendenze
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Compila sito
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: npm run build
