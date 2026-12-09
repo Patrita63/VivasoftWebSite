@@ -1,0 +1,6 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {keyFor,readCompletion,readCompletions,saveCompletion}=require('../lib/feedback-completion.cjs');
+function storage(){const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)}}
+test('la conferma sopravvive al rilettura ed è distinta per corso e giornata',()=>{let s=storage();assert.equal(saveCompletion(s,'MD-102','2026-12-14',' Test@Example.org '),true);assert.equal(readCompletion(s,'MD-102','2026-12-14').email,'test@example.org');assert.equal(readCompletion(s,'MD-102','2026-12-15'),null);assert.notEqual(keyFor('MD-102','2026-12-14'),keyFor('ALTRO','2026-12-14'));});
+test('browser senza storage non segnala una conferma salvata',()=>{const s={getItem(){throw Error()},setItem(){throw Error()}};assert.equal(readCompletion(s,'x','2026-12-14'),null);assert.equal(saveCompletion(s,'x','2026-12-14','a@b.c'),false)});
+
+test('più discenti sullo stesso browser mantengono le proprie conferme',()=>{let s=storage();saveCompletion(s,'MD-102','2026-12-14','a@example.org');saveCompletion(s,'MD-102','2026-12-14','b@example.org');assert.deepEqual(readCompletions(s,'MD-102','2026-12-14').map(x=>x.email),['a@example.org','b@example.org']);});
